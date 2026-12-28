@@ -40,8 +40,14 @@ extension BadBundleApp {
         tagline: "Shared costs, split fairly, settled simply."
     )
 
+    public static let nearly = BadBundleApp(
+        id: "nearly",
+        name: "Nearly",
+        tagline: "Days until, and days since, anything."
+    )
+
     /// Every app, in the order badbundle.com lists them.
-    public static let all: [BadBundleApp] = [.trackSlash, .vault, .gps, .splitThing]
+    public static let all: [BadBundleApp] = [.trackSlash, .vault, .gps, .nearly, .splitThing]
 
     /// Every app but `app`, for an app to list the others without itself.
     public static func all(except app: BadBundleApp) -> [BadBundleApp] {

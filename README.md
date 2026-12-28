@@ -34,7 +34,7 @@ Once an app has a page on badbundle.com (`content/apps/<slug>/_index.md` in bad-
 2. Add a `static let` to `BadBundleApp.swift` with the slug, the page's title and its `tagline`, copied word for word, and put it in `all` in the order of the pages' `weight`.
 3. Run `swift test`, tag a new version and move the apps on to it.
 
-The icons came from: Track Slash and Split Thing, their repos' `icon.svg` with the corner radius taken out; Vault, its app icon (`AppIcon-Light.png`); GPS, badbundle.com's `GPSLogo-512.jpeg`.
+The icons came from: Track Slash and Split Thing, their repos' `icon.svg` with the corner radius taken out; Vault, its app icon (`AppIcon-Light.png`); GPS, badbundle.com's `GPSLogo-512.jpeg`; Nearly, its app icon (`AppIcon-Light.png`).
 
 ## Licence
 

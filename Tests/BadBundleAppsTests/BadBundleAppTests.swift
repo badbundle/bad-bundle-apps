@@ -17,7 +17,7 @@ struct BadBundleAppTests {
 
     @Test
     func allExcept_leavesOutOnlyThatApp() {
-        #expect(BadBundleApp.all(except: .gps) == [.trackSlash, .vault, .splitThing])
+        #expect(BadBundleApp.all(except: .gps) == [.trackSlash, .vault, .nearly, .splitThing])
     }
 
     @Test
