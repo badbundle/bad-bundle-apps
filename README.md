@@ -1,30 +1,42 @@
 # bad-bundle-apps
 
-A Swift package that lists Bad Bundle's apps the way [badbundle.com](https://badbundle.com/apps/) does, with their icons and a list row that opens each app's page, so the apps can point people at each other.
+A Swift package with the About page every Bad Bundle app shows, and the list of Bad Bundle's apps on it: the ones [badbundle.com](https://badbundle.com/apps/) has, with their icons and a row that opens each app's page.
 
-<img src="docs/more-apps.png" width="400" alt="A More Apps section in GPS's settings, with rows for Track Slash, Vault and Split Thing">
+<img src="docs/about.png" width="360" alt="Nearly's About page: its icon and name, a Privacy Policy row, a More Apps section, then the copyright and the version">
 
 ## Use
 
 ```swift
-.package(url: "https://github.com/badbundle/bad-bundle-apps", exact: "0.1.0")
+.package(url: "https://github.com/badbundle/bad-bundle-apps", exact: "0.2.0")
 ```
 
 ```swift
 import BadBundleApps
 
-Section("More Apps") {
-    ForEach(BadBundleApp.all(except: .gps)) { app in
-        BadBundleAppLink(app)
+BadBundleAboutPage("Vault", app: .vault, notes: ["Open source"]) {
+    VaultAppIconView()
+} content: {
+    Section {
+        NavigationLink { HelpView() } label: {
+            BadBundleRow("Help", systemImage: "questionmark", color: .blue)
+        }
     }
 }
 ```
 
+- `BadBundleAboutPage`: the page. The app gives it its name, its icon and sections for its own rows, and the page adds the rest: More Apps, the copyright and the version. A change to how the page looks is made here, so it reaches every app.
+- `BadBundleRow`: the label of a row, with a white symbol on a coloured tile. `leavesApp` adds the arrow for a row that opens something outside the app.
 - `BadBundleApp`: an app's name, its tagline from the site, and the URL of its page on badbundle.com. `BadBundleApp.all` lists every app in the site's order, and `all(except:)` leaves one out, so an app can list the others.
 - `BadBundleAppIcon`: the app's icon, cut to the Home Screen's rounded square. It fills the frame it's given.
 - `BadBundleAppLink`: a `List` or `Form` row with the icon, name and tagline, which opens the app's page. The section around it is left to the app.
 
 iOS 17 and macOS 14 or later. There are no dependencies.
+
+## Using it in an app
+
+- Settings has one row, About, that opens the page. The version and the other apps are on the page, not in Settings.
+- Pass `app` once the app is in `BadBundleApp.all`, so that it isn't in its own list.
+- An app with its own background puts `.scrollContentBackground(.hidden)` and `.background(…)` on the page, and passes the colour of its cards as `rowBackground`.
 
 ## Adding an app
 
