@@ -33,6 +33,8 @@ public struct BadBundleAppLink: View {
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
+                // A link on the Mac centres the second line of a tagline otherwise.
+                .multilineTextAlignment(.leading)
 
                 Spacer(minLength: 0)
 
